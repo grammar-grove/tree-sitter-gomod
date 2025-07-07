@@ -22,6 +22,8 @@ module.exports = grammar({
         $.replace_directive_multi,
         $.retract_directive_single,
         $.retract_directive_multi,
+        $.ignore_directive_single,
+        $.ignore_directive_multi,
       ),
 
     _string_literal: ($) =>
