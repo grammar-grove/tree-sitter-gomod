@@ -1,0 +1,42 @@
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-with-rust-1.88
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Cache build dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/bin/
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/
+          key: "${{runner.os}} Rust ${{steps.rust-toolchain.outputs.cachekey}} lock ${{ hashFiles('**/Cargo.lock') }}"
+
+      - name: Set up tree-sitter
+        run: |
+          if [ ! -e ~/.cargo/bin/tree-sitter ]; then
+            cargo install tree-sitter-cli --version 0.25.5
+          fi
+      - name: Run tree-sitter generate
+        run: tree-sitter generate --abi 14
+      - name: Run tests
+        run: tree-sitter test
+      - name: Set up examples
+        run: |-
+          echo "Add here some commands to download more examples in the examples/ directory"
+      - name: Check that the examples parse
+        uses: https://github.com/tree-sitter/parse-action@v3
+        with:
+          files: examples/**/*
+
