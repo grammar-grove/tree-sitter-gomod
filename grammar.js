@@ -62,7 +62,7 @@ module.exports = grammar({
         choice($.module_path, seq("(", "\n", $.module_path, "\n", ")")),
       ),
 
-    go_directive: ($) => seq("go", $.go_version, "\n"),
+    go_directive: ($) => seq("go", field("version", $.go_version), "\n"),
 
     toolchain_directive: ($) =>
       seq("toolchain", field("name", $.toolchain_name)),
@@ -78,7 +78,11 @@ module.exports = grammar({
         ),
       ),
 
-    require_spec: ($) => seq($.module_path, $.version, "\n"),
+    require_spec: ($) => seq(
+      field("path", $.module_path),
+      field("version", $.version),
+      "\n"
+    ),
 
     exclude_directive: ($) =>
       seq(
@@ -89,7 +93,7 @@ module.exports = grammar({
         ),
       ),
 
-    exclude_spec: ($) => seq($.module_path, $.version, "\n"),
+    exclude_spec: ($) => seq(field("path", $.module_path), field("version", $.version), "\n"),
 
     replace_directive: ($) =>
       seq(
@@ -102,13 +106,18 @@ module.exports = grammar({
 
     replace_spec: ($) =>
       choice(
-        seq($.module_path, optional($.version), "=>", $.file_path, "\n"),
         seq(
-          $.module_path,
-          optional($.version),
+          field("from_path", $.module_path),
+          field("from_version", optional($.version)),
           "=>",
-          $.module_path,
-          $.version,
+          field("to_path", $.file_path), "\n"
+        ),
+        seq(
+          field("from_path", $.module_path),
+          field("from_version", optional($.version)),
+          "=>",
+          field("to_path", $.module_path),
+          field("to_version", $.version),
           "\n",
         ),
       ),
