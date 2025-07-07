@@ -1,6 +1,6 @@
 // https://golang.org/ref/mod#go-mod-file-grammar
 module.exports = grammar({
-  name: "gomod",
+  name: "gomod_orchard",
 
   extras: ($) => [$.comment, /\s/],
 
