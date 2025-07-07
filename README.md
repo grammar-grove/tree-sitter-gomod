@@ -1,11 +1,12 @@
-# tree-sitter-gomod
+# tree-sitter-gomod-orchard
 
-[tree-sitter][] grammar for go.mod files.
+[![crates][crates]](https://crates.io/crates/tree-sitter-gomod-orchard)
+
+[tree-sitter][] grammar for go.mod files, fork of [tree-sitter-go-mod][] by Camden Cheek.
 
 [tree-sitter]: https://github.com/tree-sitter/tree-sitter
+[tree-sitter-go-mod]: https://github.com/camdencheek/tree-sitter-go-mod
+[crates]: https://img.shields.io/crates/v/tree-sitter-gosum-orchard?logo=rust
 
-## Status
-
-The grammar is fairly small, and has been working well for highlighting for me. 
-I expect it to evolve slightly to better fit tree-sitter best practices, but there shouldn't
-be anything major. 
+This grammar has been updated to work with recent versions of tree-sitter.
+It does not store generated files in the repository, so you will need to run `tree-sitter generate` before using it.
