@@ -27,3 +27,15 @@
   ("(") @structure.open
   (")") @structure.close
 )
+
+(ignore_directive_multi
+  "ignore" @structure.anchor
+  ("(") @structure.open
+  (")") @structure.close
+)
+
+(godebug_directive_multi
+  "godebug" @structure.anchor
+  ("(") @structure.open
+  (")") @structure.close
+)

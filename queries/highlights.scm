@@ -6,6 +6,8 @@
   "exclude"
   "retract"
   "module"
+  "ignore"
+  "godebug"
 ] @keyword
 
 "=>" @operator
