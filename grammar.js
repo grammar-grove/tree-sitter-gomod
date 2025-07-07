@@ -98,6 +98,26 @@ module.exports = grammar({
       "\n"
     ),
 
+    // 'ignore' directives
+
+    ignore_directive_single: ($) =>
+      seq(
+        "ignore",
+        $.ignore_spec,
+      ),
+
+    ignore_directive_multi: ($) =>
+      seq(
+        "ignore",
+        "(",
+        "\n",
+        repeat($.ignore_spec),
+        ")",
+        "\n",
+      ),
+
+    ignore_spec: ($) => seq(field("path", $.file_path), "\n"),
+
     // 'exclude' directives
 
     exclude_directive_single: ($) =>
