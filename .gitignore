@@ -12,3 +12,8 @@ target
 bindings/c/*.h
 bindings/c/tree-sitter-*.pc
 .build/
+
+# Tree-sitter generated files
+src/parser.c
+src/*.json
+src/tree_sitter/*
