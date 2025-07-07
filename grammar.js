@@ -24,6 +24,8 @@ module.exports = grammar({
         $.retract_directive_multi,
         $.ignore_directive_single,
         $.ignore_directive_multi,
+        $.godebug_directive_single,
+        $.godebug_directive_multi,
       ),
 
     _string_literal: ($) =>
@@ -209,6 +211,33 @@ module.exports = grammar({
         choice(seq("[", $.version, prec(1, ","), $.version, "]"), $.version),
         "\n",
       ),
+
+    // 'godebug' directives
+
+    godebug_directive_single: ($) =>
+      seq(
+        "godebug",
+        $.godebug_spec,
+      ),
+
+    godebug_directive_multi: ($) =>
+      seq(
+        "godebug",
+        "(",
+        "\n",
+        repeat($.godebug_spec),
+        ")",
+        "\n",
+      ),
+
+    godebug_spec: ($) => seq(
+      field("key", $.godebug_str),
+      "=",
+      field("value", $.godebug_str),
+      "\n"
+    ),
+
+    godebug_str: ($) => token(/[^\s,"`'=]+/),
 
     comment: ($) => seq("//", /.*/),
   },
