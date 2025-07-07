@@ -1,10 +1,10 @@
-(require_directive
+(require_directive_multi
   "require" @structure.anchor
   ("(") @structure.open
   (")") @structure.close
 )
 
-(exclude_directive
+(exclude_directive_multi
   "exclude" @structure.anchor
   ("(") @structure.open
   (")") @structure.close
@@ -16,13 +16,13 @@
   (")") @structure.close
 )
 
-(replace_directive
+(replace_directive_multi
   "replace" @structure.anchor
   ("(") @structure.open
   (")") @structure.close
 )
 
-(retract_directive
+(retract_directive_multi
   "retract" @structure.anchor
   ("(") @structure.open
   (")") @structure.close
