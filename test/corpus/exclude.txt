@@ -7,10 +7,10 @@ exclude golang.org/x/net v1.2.3
 ---
 
 (source_file
-	(exclude_directive
-		(exclude_spec
-			(module_path)
-			(version))))
+  (exclude_directive_single
+    (exclude_spec
+      (module_path)
+      (version))))
 
 ==================
 Exclude directive parens
@@ -26,11 +26,10 @@ exclude (
 ---
 
 (source_file
-	(exclude_directive
-		(exclude_spec
-			(module_path)
-			(version))
-		(exclude_spec
-			(module_path)
-			(version))))
-
+  (exclude_directive_multi
+    (exclude_spec
+      (module_path)
+      (version))
+    (exclude_spec
+      (module_path)
+      (version))))

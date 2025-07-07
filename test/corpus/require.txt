@@ -7,10 +7,10 @@ require cloud.google.com/go v0.76.0
 ---
 
 (source_file
-	(require_directive
-		(require_spec
-			(module_path)
-			(version))))
+  (require_directive_single
+    (require_spec
+      (module_path)
+      (version))))
 
 ==================
 Require directive parens
@@ -23,10 +23,10 @@ require (
 ---
 
 (source_file
-	(require_directive
-		(require_spec
-			(module_path)
-			(version))))
+  (require_directive_multi
+    (require_spec
+      (module_path)
+      (version))))
 
 ==================
 Require directive parens multiple
@@ -40,10 +40,10 @@ require (
 ---
 
 (source_file
-	(require_directive
-		(require_spec
-			(module_path)
-			(version))
-		(require_spec
-			(module_path)
-			(version))))
+  (require_directive_multi
+    (require_spec
+      (module_path)
+      (version))
+    (require_spec
+      (module_path)
+      (version))))

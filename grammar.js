@@ -11,12 +11,17 @@ module.exports = grammar({
       choice(
         $.module_directive,
         $.go_directive,
-        $.tool_directive,
+        $.tool_directive_single,
+        $.tool_directive_multi,
         $.toolchain_directive,
-        $.require_directive,
-        $.exclude_directive,
-        $.replace_directive,
-        $.retract_directive,
+        $.require_directive_single,
+        $.require_directive_multi,
+        $.exclude_directive_single,
+        $.exclude_directive_multi,
+        $.replace_directive_single,
+        $.replace_directive_multi,
+        $.retract_directive_single,
+        $.retract_directive_multi,
       ),
 
     _string_literal: ($) =>
@@ -69,13 +74,22 @@ module.exports = grammar({
 
     toolchain_name: ($) => $._string_or_ident,
 
-    require_directive: ($) =>
+    // 'require' directives
+
+    require_directive_single: ($) =>
       seq(
         "require",
-        choice(
-          $.require_spec,
-          seq("(", "\n", repeat($.require_spec), ")", "\n"),
-        ),
+        $.require_spec,
+      ),
+
+    require_directive_multi: ($) =>
+      seq(
+        "require",
+        "(",
+        "\n",
+        repeat($.require_spec),
+        ")",
+        "\n",
       ),
 
     require_spec: ($) => seq(
@@ -84,24 +98,42 @@ module.exports = grammar({
       "\n"
     ),
 
-    exclude_directive: ($) =>
+    // 'exclude' directives
+
+    exclude_directive_single: ($) =>
       seq(
         "exclude",
-        choice(
-          $.exclude_spec,
-          seq("(", "\n", repeat($.exclude_spec), ")", "\n"),
-        ),
+        $.exclude_spec,
+      ),
+
+    exclude_directive_multi: ($) =>
+      seq(
+        "exclude",
+        "(",
+        "\n",
+        repeat($.exclude_spec),
+        ")",
+        "\n",
       ),
 
     exclude_spec: ($) => seq(field("path", $.module_path), field("version", $.version), "\n"),
 
-    replace_directive: ($) =>
+    // 'replace' directives
+
+    replace_directive_single: ($) =>
       seq(
         "replace",
-        choice(
-          $.replace_spec,
-          seq("(", "\n", repeat($.replace_spec), ")", "\n"),
-        ),
+        $.replace_spec,
+      ),
+
+    replace_directive_multi: ($) =>
+      seq(
+        "replace",
+        "(",
+        "\n",
+        repeat($.replace_spec),
+        ")",
+        "\n",
       ),
 
     replace_spec: ($) =>
@@ -122,18 +154,32 @@ module.exports = grammar({
         ),
       ),
 
-    tool_directive: ($) =>
-      seq("tool", choice($.tool, seq("(", "\n", repeat($.tool), ")", "\n"))),
+    // 'tool' directives
+
+    tool_directive_single: ($) =>
+      seq("tool", $.tool),
+
+    tool_directive_multi: ($) =>
+      seq("tool", "(", "\n", repeat($.tool), ")", "\n"),
 
     file_path: ($) => $._identifier,
 
-    retract_directive: ($) =>
+    // 'retract' directives
+
+    retract_directive_single: ($) =>
       seq(
         "retract",
-        choice(
-          seq("(", "\n", repeat($.retract_spec), ")", "\n"),
-          $.retract_spec,
-        ),
+        $.retract_spec,
+      ),
+
+    retract_directive_multi: ($) =>
+      seq(
+        "retract",
+        "(",
+        "\n",
+        repeat($.retract_spec),
+        ")",
+        "\n"
       ),
 
     retract_spec: ($) =>

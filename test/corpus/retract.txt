@@ -7,9 +7,9 @@ retract v1.0.0
 ---
 
 (source_file
-	(retract_directive
-		(retract_spec
-			(version))))
+  (retract_directive_single
+    (retract_spec
+      (version))))
 
 ==================
 Retract range
@@ -20,10 +20,10 @@ retract [v1.0.0, v1.9.9]
 ---
 
 (source_file
-	(retract_directive
-		(retract_spec
-			(version)
-			(version))))
+  (retract_directive_single
+    (retract_spec
+      (version)
+      (version))))
 
 ==================
 Retract multi
@@ -37,9 +37,9 @@ retract (
 ---
 
 (source_file
-	(retract_directive
-		(retract_spec
-			(version))
-		(retract_spec
-			(version)
-			(version))))
+  (retract_directive_multi
+    (retract_spec
+      (version))
+    (retract_spec
+      (version)
+      (version))))

@@ -12,8 +12,8 @@ tool (
 ---
 
 (source_file
-	(tool_directive
-		(tool))
-	(tool_directive
-		(tool)
-		(tool)))
+  (tool_directive_single
+    (tool))
+  (tool_directive_multi
+    (tool)
+    (tool)))
