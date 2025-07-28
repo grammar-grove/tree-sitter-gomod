@@ -23,10 +23,10 @@ jobs:
       - name: Set up tree-sitter and git-cliff
         run: |
           if [ ! -e ~/.cargo/bin/tree-sitter ]; then
-            cargo install tree-sitter-cli --version 0.25.5
+            cargo install tree-sitter-cli --version 0.25.5 --locked
           fi
           if [ ! -e ~/.cargo/bin/git-cliff ]; then
-            cargo install git-cliff --features gitea --version 2.9.1
+            cargo install git-cliff --features gitea --version 2.9.1 --locked
           fi
       - name: Run tree-sitter generate
         run: tree-sitter generate --abi 14
