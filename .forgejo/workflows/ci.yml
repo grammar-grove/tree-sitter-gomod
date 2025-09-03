@@ -8,7 +8,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-with-rust-1.88
+    runs-on: ubuntu-with-rust-1.89
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
