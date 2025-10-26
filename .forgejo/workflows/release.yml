@@ -29,15 +29,19 @@ jobs:
         run: tree-sitter generate --abi 14
       - name: Run tests
         run: tree-sitter test
-      - name: Create release_artifacts dir
+      - name: Generate release notes
         run: |
-          mkdir release_artifacts
-          touch release_artifacts/empty.txt
           {
             echo 'RELEASE_NOTES<<EOF'
             git-cliff --latest
             echo EOF
           } >> "$GITHUB_ENV"
+      - name: Create release archive
+        run: |
+          export GRAMMAR_NAME=$(jq -r ".grammars[0].name" < tree-sitter.json)
+          export GRAMMAR_VERSION=$(jq -r ".metadata.version" < tree-sitter.json)
+          mkdir release_artifacts
+          tar -zc --exclude-vcs --exclude "release_artifacts*" . -f release_artifacts/${GRAMMAR_NAME}_${GRAMMAR_VERSION}_generated.tar.gz
       - name: Create release
         uses: https://code.forgejo.org/actions/forgejo-release@v2.6.0
         with:
