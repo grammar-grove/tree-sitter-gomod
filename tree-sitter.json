@@ -14,7 +14,7 @@
     }
   ],
   "metadata": {
-    "version": "0.5.0",
+    "version": "0.5.1",
     "license": "MIT",
     "description": "Parser for Go module manifest files",
     "authors": [
