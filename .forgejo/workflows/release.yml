@@ -78,3 +78,17 @@ jobs:
           TWINE_USERNAME: __token__
           TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
 
+      # NPM publishing
+
+      - name: Install emscripten
+        run: |
+          apt-get update
+          apt-get install -y emscripten
+      - name: Publish on npm
+        run: |
+          echo "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}" > ~/.npmrc
+          tree-sitter build --wasm
+          npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_API_TOKEN }}
+
