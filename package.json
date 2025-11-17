@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-gomod-orchard",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Parser for Go module manifest files",
   "repository": "https://codeberg.org/grammar-orchard/tree-sitter-gomod-orchard",
   "license": "MIT",
