@@ -24,7 +24,7 @@
       }
     ],
     "links": {
-      "repository": "https://codeberg.org/grammar-orchard/tree-siter-gomod-orchard"
+      "repository": "https://codeberg.org/grammar-orchard/tree-sitter-gomod-orchard"
     }
   },
   "bindings": {

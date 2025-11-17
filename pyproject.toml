@@ -19,7 +19,7 @@ license.text = "MIT"
 readme = "README.md"
 
 [project.urls]
-Homepage = "https://codeberg.org/grammar-orchard/tree-siter-gomod-orchard"
+Homepage = "https://codeberg.org/grammar-orchard/tree-sitter-gomod-orchard"
 
 [project.optional-dependencies]
 core = ["tree-sitter~=0.24"]

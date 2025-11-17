@@ -7,7 +7,7 @@ license = "MIT"
 readme = "README.md"
 keywords = ["incremental", "parsing", "tree-sitter", "gomod-orchard"]
 categories = ["parser-implementations", "parsing", "text-editors"]
-repository = "https://codeberg.org/grammar-orchard/tree-siter-gomod-orchard"
+repository = "https://codeberg.org/grammar-orchard/tree-sitter-gomod-orchard"
 edition = "2021"
 autoexamples = false
 

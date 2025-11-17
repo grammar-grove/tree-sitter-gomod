@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.13)
 project(tree-sitter-gomod-orchard
         VERSION "0.5.2"
         DESCRIPTION "Parser for Go module manifest files"
-        HOMEPAGE_URL "https://codeberg.org/grammar-orchard/tree-siter-gomod-orchard"
+        HOMEPAGE_URL "https://codeberg.org/grammar-orchard/tree-sitter-gomod-orchard"
         LANGUAGES C)
 
 option(BUILD_SHARED_LIBS "Build using shared libraries" ON)

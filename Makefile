@@ -3,7 +3,7 @@ $(error Windows is not supported)
 endif
 
 LANGUAGE_NAME := tree-sitter-gomod-orchard
-HOMEPAGE_URL := https://codeberg.org/grammar-orchard/tree-siter-gomod-orchard
+HOMEPAGE_URL := https://codeberg.org/grammar-orchard/tree-sitter-gomod-orchard
 VERSION := 0.5.2
 
 # repository

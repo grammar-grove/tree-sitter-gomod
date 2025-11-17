@@ -5,7 +5,7 @@
 //!
 //! ```
 //! let code = r#"
-//! module codeberg.org/grammar-orchard/tree-siter-gomod-orchard
+//! module codeberg.org/grammar-orchard/tree-sitter-gomod-orchard
 //! 
 //! go 1.22
 //! 
