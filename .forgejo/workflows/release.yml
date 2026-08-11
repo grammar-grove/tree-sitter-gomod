@@ -66,9 +66,13 @@ jobs:
       # PyPI publishing
 
       - name: Install Python dependencies
-        run: pip install --break-system-packages build setuptools twine
+        run: |
+          python -m venv .venv
+          source .venv/bin/activate
+          pip install build setuptools twine wheel
       - name: Build Python package
         run: |
+          source .venv/bin/activate
           python -m build -n -s
           # Workaround to adapt the name of the generated sdist to something that PyPI accepts
           export ORIG_SDIST_NAME=$(ls dist | grep .tar.gz)
@@ -76,7 +80,9 @@ jobs:
           export NEW_SDIST_NAME=$(echo "${ORIG_SDIST_NAME}" | sed -e 's/-\([^0-9]\)/_\1/g')
           mv ${ORIG_SDIST_NAME} dist/${NEW_SDIST_NAME}
       - name: Publish to PyPI
-        run: twine upload dist/*
+        run: |
+          source .venv/bin/activate
+          twine upload dist/*
         env:
           TWINE_USERNAME: __token__
           TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
