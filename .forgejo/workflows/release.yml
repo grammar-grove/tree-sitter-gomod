@@ -24,7 +24,7 @@ jobs:
       - name: Set up tree-sitter and git-cliff
         run: |
           if [ ! -e /usr/bin/tree-sitter ]; then
-            cargo binstall tree-sitter-cli --version 0.26.11 -y
+            cargo binstall tree-sitter-cli --version 0.26.12 -y
           fi
       - name: Generate the bindings
         run: tree-sitter init
