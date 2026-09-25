@@ -5,3 +5,4 @@ on:
 jobs:
   release_grammar:
     uses: grammar-orchard/.profile/.forgejo/workflows/release.yml@main
+    secrets: inherit
