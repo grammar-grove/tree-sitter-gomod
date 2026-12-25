@@ -2,21 +2,20 @@
   "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
   "grammars": [
     {
-      "name": "gomod_orchard",
-      "camelcase": "GoModOrchard",
+      "name": "gomod",
+      "camelcase": "Gomod",
       "title": "go.mod",
       "scope": "source.gomod",
-      "file-types": [
-        "go.mod"
-      ],
-      "injection-regex": "^gomod_orchard$",
-      "class-name": "TreeSitterGomodOrchard"
+      "highlights": "queries/highlights.scm",
+      "file-types": ["go.mod"],
+      "injection-regex": "^gomod$",
+      "path": "."
     }
   ],
   "metadata": {
-    "version": "0.5.8",
+    "version": "0.1.0",
     "license": "MIT",
-    "description": "Parser for Go module manifest files",
+    "description": "go.mod grammar for tree-sitter",
     "authors": [
       {
         "name": "Camden Cheek",
@@ -24,18 +23,7 @@
       }
     ],
     "links": {
-      "repository": "https://codeberg.org/grammar-orchard/tree-sitter-gomod-orchard",
-      "upstream": "https://github.com/camdencheek/tree-sitter-go-mod",
-      "github_mirror": "https://github.com/grammar-orchard/tree-sitter-gomod-orchard"
+      "repository": "https://github.com/grammar-grove/tree-sitter-gomod"
     }
-  },
-  "bindings": {
-    "c": true,
-    "go": true,
-    "node": true,
-    "python": true,
-    "rust": true,
-    "swift": true,
-    "zig": false
   }
 }
