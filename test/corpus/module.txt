@@ -176,3 +176,17 @@ module "gopkg.in/check.v1"asd
 ---
 
 
+
+==================
+Module empty block
+==================
+
+module ()
+module (
+)
+
+---
+
+(source_file
+  (module_directive)
+  (module_directive))

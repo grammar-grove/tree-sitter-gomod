@@ -56,7 +56,8 @@ export default grammar({
     version: ($) => $._string_or_ident,
     tool: ($) => $._string_or_ident,
 
-    module_directive: ($) => seq("module", choice($.module_path, seq("(", "\n", $.module_path, "\n", ")"))),
+    module_directive: ($) =>
+      seq("module", choice($.module_path, seq("(", optional(seq("\n", optional(seq($.module_path, "\n")))), ")"))),
 
     go_directive: ($) => seq("go", field("version", $.go_version), $._newline),
 
