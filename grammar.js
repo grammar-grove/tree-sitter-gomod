@@ -47,7 +47,7 @@ export default grammar({
     // A leading "/" is an absolute path and "//" starts a comment. A trailing "/" is its own token so that
     // the comment in "dir///x" or "dir//x" still wins. ~keep
     _identifier: ($) =>
-      choice("/", seq(token(/(\/?[^\s,\[\]\/"`])(\/?[^\s,\[\]\/])*/), optional(token.immediate("/")))),
+      choice("/", seq(token(/(\/?[^\s,\[\]\/"`(])(\/?[^\s,\[\]\/])*/), optional(token.immediate("/")))),
 
     _string_or_ident: ($) => choice($._string_literal, $._identifier),
 
@@ -68,7 +68,7 @@ export default grammar({
 
     require_directive_single: ($) => seq("require", $.require_spec),
 
-    require_directive_multi: ($) => seq("require", "(", "\n", repeat($.require_spec), ")", $._newline),
+    require_directive_multi: ($) => seq("require", "(", optional(seq("\n", repeat($.require_spec))), ")", $._newline),
 
     require_spec: ($) => seq(field("path", $.module_path), field("version", $.version), $._newline),
 
@@ -76,7 +76,7 @@ export default grammar({
 
     ignore_directive_single: ($) => seq("ignore", $.ignore_spec),
 
-    ignore_directive_multi: ($) => seq("ignore", "(", "\n", repeat($.ignore_spec), ")", $._newline),
+    ignore_directive_multi: ($) => seq("ignore", "(", optional(seq("\n", repeat($.ignore_spec))), ")", $._newline),
 
     ignore_spec: ($) => seq(field("path", $.file_path), $._newline),
 
@@ -84,7 +84,7 @@ export default grammar({
 
     exclude_directive_single: ($) => seq("exclude", $.exclude_spec),
 
-    exclude_directive_multi: ($) => seq("exclude", "(", "\n", repeat($.exclude_spec), ")", $._newline),
+    exclude_directive_multi: ($) => seq("exclude", "(", optional(seq("\n", repeat($.exclude_spec))), ")", $._newline),
 
     exclude_spec: ($) => seq(field("path", $.module_path), field("version", $.version), $._newline),
 
@@ -92,7 +92,7 @@ export default grammar({
 
     replace_directive_single: ($) => seq("replace", $.replace_spec),
 
-    replace_directive_multi: ($) => seq("replace", "(", "\n", repeat($.replace_spec), ")", $._newline),
+    replace_directive_multi: ($) => seq("replace", "(", optional(seq("\n", repeat($.replace_spec))), ")", $._newline),
 
     replace_spec: ($) =>
       choice(
@@ -117,7 +117,7 @@ export default grammar({
 
     tool_directive_single: ($) => seq("tool", $.tool),
 
-    tool_directive_multi: ($) => seq("tool", "(", "\n", repeat($.tool), ")", $._newline),
+    tool_directive_multi: ($) => seq("tool", "(", optional(seq("\n", repeat($.tool))), ")", $._newline),
 
     file_path: ($) => $._string_or_ident,
 
@@ -125,7 +125,7 @@ export default grammar({
 
     retract_directive_single: ($) => seq("retract", $.retract_spec),
 
-    retract_directive_multi: ($) => seq("retract", "(", "\n", repeat($.retract_spec), ")", $._newline),
+    retract_directive_multi: ($) => seq("retract", "(", optional(seq("\n", repeat($.retract_spec))), ")", $._newline),
 
     retract_spec: ($) => seq(choice(seq("[", $.version, prec(1, ","), $.version, "]"), $.version), $._newline),
 
@@ -133,7 +133,7 @@ export default grammar({
 
     godebug_directive_single: ($) => seq("godebug", $.godebug_spec),
 
-    godebug_directive_multi: ($) => seq("godebug", "(", "\n", repeat($.godebug_spec), ")", $._newline),
+    godebug_directive_multi: ($) => seq("godebug", "(", optional(seq("\n", repeat($.godebug_spec))), ")", $._newline),
 
     godebug_spec: ($) =>
       seq(
