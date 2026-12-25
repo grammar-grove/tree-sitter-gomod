@@ -33,3 +33,24 @@ exclude (
     (exclude_spec
       (module_path)
       (version))))
+
+==================
+Exclude directive (quoted and commented forms)
+==================
+
+exclude golang.org/x/net v1.2.3
+exclude "gopkg.in/yaml.v2" "v2.2.1"
+
+---
+
+(source_file
+  (exclude_directive_single
+    (exclude_spec
+      (module_path)
+      (version)))
+  (exclude_directive_single
+    (exclude_spec
+      (module_path
+        (interpreted_string_literal))
+      (version
+        (interpreted_string_literal)))))

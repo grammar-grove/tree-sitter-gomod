@@ -47,3 +47,111 @@ require (
     (require_spec
       (module_path)
       (version))))
+
+==================
+Require directive (quoted and commented forms)
+==================
+
+require cloud.google.com/go v0.76.0
+require "example.com/lib" "v1.2.3"
+
+---
+
+(source_file
+  (require_directive_single
+    (require_spec
+      (module_path)
+      (version)))
+  (require_directive_single
+    (require_spec
+      (module_path
+        (interpreted_string_literal))
+      (version
+        (interpreted_string_literal)))))
+
+==================
+Require directive parens multiple (quoted and commented forms)
+==================
+
+require (
+		cloud.google.com/go v0.76.0
+		cloud.google.com/go v0.76.0
+		example.com/a "v1.2.3"
+		"example.com/b" "v1.4.0"
+)
+require (
+
+		"golang.org/x/time" v0.8.0
+
+		gopkg.in/mgo.v2 v2.0.0-20160818020120-3f83fa500528
+		gopkg.in/yaml.v2 v2.2.1 //indirect
+)
+require example.com/another v1.2.3 // indirect
+
+// a
+
+// b
+require ( // c
+	// d
+
+	// e
+	example.com/x v1.0.0 // f
+	// g
+
+	// h
+) // i
+// j
+
+// k
+
+---
+
+(source_file
+  (require_directive_multi
+    (require_spec
+      (module_path)
+      (version))
+    (require_spec
+      (module_path)
+      (version))
+    (require_spec
+      (module_path)
+      (version
+        (interpreted_string_literal)))
+    (require_spec
+      (module_path
+        (interpreted_string_literal))
+      (version
+        (interpreted_string_literal))))
+  (require_directive_multi
+    (require_spec
+      (module_path
+        (interpreted_string_literal))
+      (version))
+    (require_spec
+      (module_path)
+      (version))
+    (require_spec
+      (module_path)
+      (version)
+      (comment)))
+  (require_directive_single
+    (require_spec
+      (module_path)
+      (version)
+      (comment)))
+  (comment)
+  (comment)
+  (require_directive_multi
+    (comment)
+    (comment)
+    (comment)
+    (require_spec
+      (module_path)
+      (version)
+      (comment))
+    (comment)
+    (comment)
+    (comment))
+  (comment)
+  (comment))

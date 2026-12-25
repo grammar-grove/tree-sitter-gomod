@@ -7,8 +7,8 @@ module golang.org/x/net
 ---
 
 (source_file
-	(module_directive
-		(module_path)))
+  (module_directive
+    (module_path)))
 
 ==================
 Module directive parens
@@ -21,9 +21,8 @@ module (
 ---
 
 (source_file
-	(module_directive
-		(module_path)))
-
+  (module_directive
+    (module_path)))
 
 ==================
 Module directive comment
@@ -36,6 +35,144 @@ module (
 ---
 
 (source_file
-	(module_directive
-		(module_path)
-		(comment)))
+  (module_directive
+    (module_path)
+    (comment)))
+
+==================
+Module directive no parens (quoted and commented forms)
+==================
+
+module golang.org/x/net
+module "example.com/a\"b"
+module  "github.com/rsc/vgotest"
+module  github.com/rsc/vgotest
+module `github.com/rsc/vgotest`
+module "github.com/rsc/vgotest/v2"
+module github.com/rsc/vgotest/v2
+module "gopkg.in/yaml.v2"
+module gopkg.in/yaml.v2
+module "   "
+module "  a/b/c  "
+
+---
+
+(source_file
+  (module_directive
+    (module_path))
+  (module_directive
+    (module_path
+      (interpreted_string_literal
+        (escape_sequence))))
+  (module_directive
+    (module_path
+      (interpreted_string_literal)))
+  (module_directive
+    (module_path))
+  (module_directive
+    (module_path
+      (raw_string_literal)))
+  (module_directive
+    (module_path
+      (interpreted_string_literal)))
+  (module_directive
+    (module_path))
+  (module_directive
+    (module_path
+      (interpreted_string_literal)))
+  (module_directive
+    (module_path))
+  (module_directive
+    (module_path
+      (interpreted_string_literal)))
+  (module_directive
+    (module_path
+      (interpreted_string_literal))))
+
+==================
+Module directive comment (quoted and commented forms)
+==================
+
+module (
+	golang.org/x/net // inline
+)
+
+// a
+
+// b
+module example.com/m // c
+// d
+
+// e
+
+---
+
+(source_file
+  (module_directive
+    (module_path)
+    (comment))
+  (comment)
+  (comment)
+  (module_directive
+    (module_path))
+  (comment)
+  (comment)
+  (comment))
+
+==================
+Module bare path at EOF
+==================
+
+module github.com/rsc/vgotest
+---
+
+(source_file
+  (module_directive
+    (module_path)))
+
+==================
+Module quoted path at EOF
+==================
+
+module "github.com/rsc/vgotest"
+---
+
+(source_file
+  (module_directive
+    (module_path
+      (interpreted_string_literal))))
+
+==================
+Module raw path at EOF
+==================
+
+module `github.com/rsc/vgotest`
+---
+
+(source_file
+  (module_directive
+    (module_path
+      (raw_string_literal))))
+
+==================
+Module suffix comment at EOF
+==================
+
+module "github.com/rsc/vgotest1" // with a comment
+---
+
+(source_file
+  (module_directive
+    (module_path
+      (interpreted_string_literal)))
+  (comment))
+
+==================
+Module text after quoted path
+:error
+==================
+
+module "gopkg.in/check.v1"asd
+---
+
+

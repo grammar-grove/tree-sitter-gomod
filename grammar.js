@@ -1,9 +1,12 @@
-// https://golang.org/ref/mod#go-mod-file-grammar
+// https://go.dev/ref/mod#go-mod-file-grammar
 
 export default grammar({
-  name: "gomod_orchard",
+  name: "gomod",
 
   extras: ($) => [$.comment, /\s/],
+
+  // The last line of a go.mod may lack its newline, which only a scanner can tell from the grammar. ~keep
+  externals: ($) => [$._newline, $._error_sentinel],
 
   rules: {
     source_file: ($) => repeat($._directive),
@@ -40,7 +43,7 @@ export default grammar({
         repeat(
           choice(token.immediate(prec(1, /[^"\n\\]+/)), $.escape_sequence),
         ),
-        '"',
+        token.immediate('"'),
       ),
 
     escape_sequence: ($) =>
@@ -48,7 +51,7 @@ export default grammar({
         seq(
           "\\",
           choice(
-            /[^xuU]/,
+            /[^xuU\n]/,
             /\d{2,3}/,
             /x[0-9a-fA-F]{2,}/,
             /u[0-9a-fA-F]{4}/,
@@ -57,7 +60,16 @@ export default grammar({
         ),
       ),
 
-    _identifier: ($) => token(/[^\s,\[\]/][^\s,\[\]]+/),
+    // A leading "/" is an absolute path and "//" starts a comment. A trailing "/" is its own token so that
+    // the comment in "dir///x" or "dir//x" still wins. ~keep
+    _identifier: ($) =>
+      choice(
+        "/",
+        seq(
+          token(/(\/?[^\s,\[\]\/"`])(\/?[^\s,\[\]\/])*/),
+          optional(token.immediate("/")),
+        ),
+      ),
 
     _string_or_ident: ($) => choice($._string_literal, $._identifier),
 
@@ -72,7 +84,7 @@ export default grammar({
         choice($.module_path, seq("(", "\n", $.module_path, "\n", ")")),
       ),
 
-    go_directive: ($) => seq("go", field("version", $.go_version), "\n"),
+    go_directive: ($) => seq("go", field("version", $.go_version), $._newline),
 
     toolchain_directive: ($) =>
       seq("toolchain", field("name", $.toolchain_name)),
@@ -94,13 +106,13 @@ export default grammar({
         "\n",
         repeat($.require_spec),
         ")",
-        "\n",
+        $._newline,
       ),
 
     require_spec: ($) => seq(
       field("path", $.module_path),
       field("version", $.version),
-      "\n"
+      $._newline
     ),
 
     // 'ignore' directives
@@ -118,10 +130,10 @@ export default grammar({
         "\n",
         repeat($.ignore_spec),
         ")",
-        "\n",
+        $._newline,
       ),
 
-    ignore_spec: ($) => seq(field("path", $.file_path), "\n"),
+    ignore_spec: ($) => seq(field("path", $.file_path), $._newline),
 
     // 'exclude' directives
 
@@ -138,10 +150,10 @@ export default grammar({
         "\n",
         repeat($.exclude_spec),
         ")",
-        "\n",
+        $._newline,
       ),
 
-    exclude_spec: ($) => seq(field("path", $.module_path), field("version", $.version), "\n"),
+    exclude_spec: ($) => seq(field("path", $.module_path), field("version", $.version), $._newline),
 
     // 'replace' directives
 
@@ -158,7 +170,7 @@ export default grammar({
         "\n",
         repeat($.replace_spec),
         ")",
-        "\n",
+        $._newline,
       ),
 
     replace_spec: ($) =>
@@ -167,7 +179,8 @@ export default grammar({
           field("from_path", $.module_path),
           field("from_version", optional($.version)),
           "=>",
-          field("to_path", $.file_path), "\n"
+          field("to_path", $.file_path),
+          $._newline,
         ),
         seq(
           field("from_path", $.module_path),
@@ -175,7 +188,7 @@ export default grammar({
           "=>",
           field("to_path", $.module_path),
           field("to_version", $.version),
-          "\n",
+          $._newline,
         ),
       ),
 
@@ -185,9 +198,9 @@ export default grammar({
       seq("tool", $.tool),
 
     tool_directive_multi: ($) =>
-      seq("tool", "(", "\n", repeat($.tool), ")", "\n"),
+      seq("tool", "(", "\n", repeat($.tool), ")", $._newline),
 
-    file_path: ($) => $._identifier,
+    file_path: ($) => $._string_or_ident,
 
     // 'retract' directives
 
@@ -204,13 +217,13 @@ export default grammar({
         "\n",
         repeat($.retract_spec),
         ")",
-        "\n"
+        $._newline
       ),
 
     retract_spec: ($) =>
       seq(
         choice(seq("[", $.version, prec(1, ","), $.version, "]"), $.version),
-        "\n",
+        $._newline,
       ),
 
     // 'godebug' directives
@@ -228,17 +241,31 @@ export default grammar({
         "\n",
         repeat($.godebug_spec),
         ")",
-        "\n",
+        $._newline,
       ),
 
     godebug_spec: ($) => seq(
       field("key", $.godebug_str),
-      "=",
-      field("value", $.godebug_str),
-      "\n"
+      token.immediate("="),
+      optional(field("value", alias($._godebug_value, $.godebug_str))),
+      $._newline
     ),
 
-    godebug_str: ($) => token(/[^\s,"`'=]+/),
+    // "//" starts a comment and go.mod has no block comments, so neither token may hold "//" or "/*". ~keep
+    godebug_str: ($) =>
+      seq(
+        token(/[^\s,"`'=(){}\[\]\/]+(\/[^\s,"`'=(){}\[\]\/*][^\s,"`'=(){}\[\]\/]*)*/),
+        optional(token.immediate("/")),
+      ),
+
+    _godebug_value: ($) =>
+      choice(
+        token.immediate("/"),
+        seq(
+          token.immediate(/([^\s,"`'(){}\[\]\/]|\/[^\s,"`'(){}\[\]\/*])+/),
+          optional(token.immediate("/")),
+        ),
+      ),
 
     comment: ($) => seq("//", /.*/),
   },

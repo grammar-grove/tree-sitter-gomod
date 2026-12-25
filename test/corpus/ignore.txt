@@ -23,3 +23,57 @@ ignore (
       (file_path))
     (ignore_spec
       (file_path))))
+
+==================
+Ignore directive single path
+==================
+
+ignore ./node_modules
+ignore "./dir with space"
+
+---
+
+(source_file
+  (ignore_directive_single
+    (ignore_spec
+      (file_path)))
+  (ignore_directive_single
+    (ignore_spec
+      (file_path
+        (interpreted_string_literal)))))
+
+==================
+Ignore directive parens single
+==================
+
+ignore (
+	./third_party/javascript
+)
+
+---
+
+(source_file
+  (ignore_directive_multi
+    (ignore_spec
+      (file_path))))
+
+==================
+Ignore directive parens multiple
+==================
+
+ignore (
+	static
+	content/html
+	./third_party/javascript
+)
+
+---
+
+(source_file
+  (ignore_directive_multi
+    (ignore_spec
+      (file_path))
+    (ignore_spec
+      (file_path))
+    (ignore_spec
+      (file_path))))

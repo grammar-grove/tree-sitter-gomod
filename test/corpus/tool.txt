@@ -17,3 +17,14 @@ tool (
   (tool_directive_multi
     (tool)
     (tool)))
+
+==================
+Tool directive at EOF
+==================
+
+tool example.com/tool1
+---
+
+(source_file
+  (tool_directive_single
+    (tool)))

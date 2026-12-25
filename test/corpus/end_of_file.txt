@@ -1,0 +1,96 @@
+==================
+Require at end of file without newline
+==================
+
+require example.com/a v1.0.0
+---
+
+(source_file
+  (require_directive_single
+    (require_spec
+      (module_path)
+      (version))))
+
+==================
+Block closed at end of file
+==================
+
+replace (
+	a => /srv/a
+)
+---
+
+(source_file
+  (replace_directive_multi
+    (replace_spec
+      (module_path)
+      (file_path))))
+
+==================
+Absolute, short and slash-terminated paths
+==================
+
+module m
+replace x => /path/to/x
+replace y => ./y/
+replace z => /
+
+---
+
+(source_file
+  (module_directive
+    (module_path))
+  (replace_directive_single
+    (replace_spec
+      (module_path)
+      (file_path)))
+  (replace_directive_single
+    (replace_spec
+      (module_path)
+      (file_path)))
+  (replace_directive_single
+    (replace_spec
+      (module_path)
+      (file_path))))
+
+==================
+Comment directly after a path
+==================
+
+require example.com/a v1.0.0// indirect
+replace a => ../a// local
+
+---
+
+(source_file
+  (require_directive_single
+    (require_spec
+      (module_path)
+      (version)
+      (comment)))
+  (replace_directive_single
+    (replace_spec
+      (module_path)
+      (file_path)
+      (comment))))
+
+==================
+Godebug value holding an equals sign, then a comment
+==================
+
+godebug (
+	key=a=b
+	other=1//why
+)
+
+---
+
+(source_file
+  (godebug_directive_multi
+    (godebug_spec
+      (godebug_str)
+      (godebug_str))
+    (godebug_spec
+      (godebug_str)
+      (godebug_str)
+      (comment))))

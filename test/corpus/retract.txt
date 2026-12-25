@@ -43,3 +43,98 @@ retract (
     (retract_spec
       (version)
       (version))))
+
+==================
+Retract directive (quoted and commented forms)
+==================
+
+retract v1.0.0
+retract "v1.2.3"
+
+---
+
+(source_file
+  (retract_directive_single
+    (retract_spec
+      (version)))
+  (retract_directive_single
+    (retract_spec
+      (version
+        (interpreted_string_literal)))))
+
+==================
+Retract range (quoted and commented forms)
+==================
+
+retract [v1.0.0, v1.9.9]
+retract ["v1.3.0", "v1.4.0"]
+retract [v1.2.3,v1.2.4]
+retract [ "v1.2.3" , "v1.2.4" ]
+
+---
+
+(source_file
+  (retract_directive_single
+    (retract_spec
+      (version)
+      (version)))
+  (retract_directive_single
+    (retract_spec
+      (version
+        (interpreted_string_literal))
+      (version
+        (interpreted_string_literal))))
+  (retract_directive_single
+    (retract_spec
+      (version)
+      (version)))
+  (retract_directive_single
+    (retract_spec
+      (version
+        (interpreted_string_literal))
+      (version
+        (interpreted_string_literal)))))
+
+==================
+Retract multi (quoted and commented forms)
+==================
+
+retract (
+    v1.0.0
+    [v1.0.0, v1.9.9]
+    "v1.2.3"
+    ["v1.3.0", v1.4.0]
+)
+// block rationale
+retract (
+	// line rationale
+	v1.0.0 // suffix
+
+	[v1.2.3, v1.2.4]
+)
+
+---
+
+(source_file
+  (retract_directive_multi
+    (retract_spec
+      (version))
+    (retract_spec
+      (version)
+      (version))
+    (retract_spec
+      (version
+        (interpreted_string_literal)))
+    (retract_spec
+      (version
+        (interpreted_string_literal))
+      (version)))
+  (comment)
+  (retract_directive_multi
+    (comment)
+    (retract_spec
+      (version)
+      (comment))
+    (retract_spec
+      (version)
+      (version))))

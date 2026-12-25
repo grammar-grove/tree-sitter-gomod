@@ -6,15 +6,43 @@
   "exclude"
   "retract"
   "module"
-  "ignore"
   "godebug"
+  "tool"
+  "ignore"
 ] @keyword
 
-"=>" @operator
+[
+  "=>"
+  "="
+] @operator
+
+[
+  "("
+  ")"
+  "["
+  "]"
+] @punctuation.bracket
+
+"," @punctuation.delimiter
 
 (comment) @comment
 
 [
-(version)
-(go_version)
+  (module_path)
+  (file_path)
+  (tool)
 ] @string
+
+[
+  (version)
+  (go_version)
+  (toolchain_name)
+] @constant
+
+(godebug_spec
+  key: (godebug_str) @property)
+
+(godebug_spec
+  value: (godebug_str) @constant)
+
+(escape_sequence) @string.escape
