@@ -230,3 +230,17 @@ replace example.com/lib => "../local\
 ---
 
 
+
+==================
+Replace with a path
+==================
+
+replace golang.org/x/net => /path/to/example.com/x/net
+
+---
+
+(source_file
+  (replace_directive_single
+    (replace_spec
+      (module_path)
+      (file_path))))
